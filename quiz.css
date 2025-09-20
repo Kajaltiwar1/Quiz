@@ -1,0 +1,161 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(to right bottom, #6a0572, #8e2de2); /* Deep purple to violet gradient */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    color: #333;
+}
+
+.quiz-container {
+    background-color: #ffffff;
+    border-radius: 1.5rem; /* More rounded corners */
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.1); /* Stronger shadow */
+    transition: all 0.3s ease-in-out;
+}
+
+.quiz-container:hover {
+    transform: translateY(-5px); /* Subtle lift on hover */
+    box-shadow: 0 25px 35px -8px rgba(0, 0, 0, 0.3), 0 15px 15px -8px rgba(0, 0, 0, 0.15);
+}
+
+.question-card {
+    background: linear-gradient(to right, #e0f2fe, #bfdbfe); /* Light blue gradient */
+    border-left: 6px solid #2563eb; /* Accent border */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease-in-out;
+}
+
+.question-card:hover {
+    transform: scale(1.01); /* Slightly enlarge on hover */
+}
+
+.option-button {
+    background-color: #f3f4f6; /* Lighter gray */
+    border: 1px solid #e5e7eb;
+    transition: all 0.2s ease-in-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.option-button:hover {
+    background-color: #dbeafe; /* Lighter blue on hover */
+    border-color: #93c5fd;
+    transform: translateY(-2px); /* Lift effect */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.option-button.selected {
+    background-color: #bfdbfe; /* Medium blue for selected */
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5); /* Blue ring focus */
+    transform: translateY(-2px);
+}
+
+.option-button.correct {
+    background-color: #dcfce7; /* Light green */
+    border-color: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.5);
+}
+
+.option-button.incorrect {
+    background-color: #fee2e2; /* Light red */
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.5);
+}
+
+/* Custom scrollbar for options */
+.options-container {
+    max-height: 300px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #9ca3af #f3f4f6;
+}
+.options-container::-webkit-scrollbar {
+    width: 8px;
+}
+.options-container::-webkit-scrollbar-track {
+    background: #f3f4f6;
+    border-radius: 10px;
+}
+.options-container::-webkit-scrollbar-thumb {
+    background-color: #9ca3af;
+    border-radius: 10px;
+    border: 2px solid #f3f4f6;
+}
+
+.nav-button {
+    font-weight: 600; /* Semi-bold */
+    padding: 0.75rem 1.75rem; /* More padding */
+    border-radius: 0.75rem; /* More rounded */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease-in-out;
+    letter-spacing: 0.05em; /* Slight letter spacing */
+    text-transform: uppercase; /* Uppercase text */
+}
+
+#prev-button {
+    background-color: #cbd5e1; /* Gray background */
+    color: #4b5563; /* Darker gray text */
+}
+#prev-button:not(:disabled):hover {
+    background-color: #94a3b8; /* Darker gray on hover */
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+#prev-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#next-button {
+    background: linear-gradient(to right, #3b82f6, #2563eb); /* Blue gradient */
+    color: white;
+}
+#next-button:hover {
+    background: linear-gradient(to right, #2563eb, #1d4ed8); /* Darker blue gradient on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+#submit-button {
+    background: linear-gradient(to right, #22c55e, #16a34a); /* Green gradient */
+    color: white;
+}
+#submit-button:hover {
+    background: linear-gradient(to right, #16a34a, #15803d); /* Darker green gradient on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+#score-display {
+    background: linear-gradient(to right, #f3e8ff, #e9d5ff); /* Light purple gradient */
+    border: 1px solid #c084fc;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 0.5s ease-out;
+}
+
+#restart-button {
+    background: linear-gradient(to right, #a855f7, #9333ea); /* Purple gradient */
+    color: white;
+    font-weight: 600;
+    padding: 0.6rem 1.5rem;
+    border-radius: 0.6rem;
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease-in-out;
+}
+#restart-button:hover {
+    background: linear-gradient(to right, #9333ea, #7e22ce);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
